@@ -1,0 +1,15 @@
+/* ===== TEMA: troque aqui as cores e a fonte quando a interface nova chegar ===== */
+@font-face{font-family:Lexend;src:url(lexend.ttf) format("truetype");font-weight:400 800;font-display:swap}
+:root{
+  --fonte:Lexend,"Segoe UI",system-ui,sans-serif;
+  --placa:#0a4fd0;        /* azul dos botões e contornos */
+  --placa-escura:#06308f;
+  --trilha:#2f6be0;       /* trilhas do circuito */
+  --papel:#ffffff;        /* painéis onde a criança joga */
+  --tinta:#0a2272;      /* azul-marinho das letras */
+  --suave:#e8f0ff;
+  --azul:#1473f0; --laranja:#ffb300; --lima:#ffe14a; --ciano:#12b5e8;
+  --metal:#c9d3e6;
+  /* cores dos cartões */
+  --cc:#7b3fc4; --pc:#d96400; --md:#1f74cc; --cd:#2a8a45;
+}

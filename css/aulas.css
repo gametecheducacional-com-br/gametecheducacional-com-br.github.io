@@ -1,0 +1,40 @@
+/* ===== AULAS: cartões "Aula 1, 2, 3...", jogos novos e Robô Matemático ===== */
+.jogos .aula{align-self:center;background:#ffffffe8;color:var(--tinta);text-shadow:none;border-radius:20px;padding:4px 18px;font-size:18px;font-weight:800;line-height:1.3}
+.jogos .aula i{font-style:normal;color:#1d8a00}
+.jogos .chip[data-claro="1"]{color:var(--tinta);text-shadow:none}.jogos .chip[data-claro="1"] small{color:var(--tinta)}.jogos .chip[data-claro="1"] .aula{background:var(--tinta);color:#fff}.jogos .chip[data-claro="1"] .aula i{color:#ffe14a}
+.jogos small:empty{display:none}
+.faixamat{display:flex;align-items:center;gap:18px;margin:0 auto 26px;padding:10px 26px;border:5px solid #fff;border-radius:30px;background:linear-gradient(#5b7cff,#2a1f9e);color:#fff;box-shadow:0 0 0 5px #2a1f9e,0 10px 20px #0a227266;font-size:16px;font-weight:600;text-align:left}
+.faixamat span:nth-child(odd){font-size:44px;line-height:1}.faixamat b{display:block;font-size:25px;font-weight:800;line-height:1.15}.faixamat:hover{scale:1.03}
+/* abelhinha */
+.abelha{position:absolute;width:var(--t);height:var(--t);padding:3px;transition:left .28s,top .28s,transform .26s}.abelha svg{width:100%;height:100%;display:block}
+.abelha.feliz1 svg{animation:pula .45s 3}.abelhal{background:#3f8f2a}.abelhal div{background:#c9f0a0}.abelhal .m{background:#4d7d2f;background-image:radial-gradient(circle at 30% 35%,#6faf45 0 22%,transparent 23%),radial-gradient(circle at 70% 65%,#6faf45 0 22%,transparent 23%)}
+.abelhal .azul{background:#3b8dff;box-shadow:inset 0 0 0 5px #fff8}.abelhal .rosa{background:#d86bff;box-shadow:inset 0 0 0 5px #fff8}
+.cmd.largo{width:auto;min-width:92px;padding:0 10px;font-size:22px}.cmd.repb{background:#ff8a00}.cmd.seb{background:#7a34d6}
+.prog.blocos{padding:0;display:block;max-height:44vh;overflow:auto}
+.vaos{display:flex;flex-wrap:wrap;gap:7px;align-items:flex-start;padding:8px;min-height:58px;border-radius:12px;border:3px dashed transparent;cursor:pointer;background:#ffffff8c}.vaos.raiz{background:none;min-height:74px}
+.vaos.aqui{border-color:#1473f0;background:#ffffffd0}.vaos>i{font-style:normal;font-size:14px;color:#46557a;align-self:center}
+.prog.blocos .bl{border-radius:12px;font-weight:800}.prog.blocos button.bl{min-width:48px;height:46px;font-size:23px;background:var(--azul);color:#fff}
+.bl.rep,.bl.se{background:#ffb54d;padding:7px;flex:1 1 170px}.bl.se{background:#c9a2ff}
+.cab0{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;font-weight:800;padding:2px 2px 6px}
+.prog.blocos .cab0 button{min-width:0;height:34px;padding:0 11px;font-size:15px;background:#fff;color:var(--tinta);border-radius:9px}.prog.blocos .cab0 .x0{margin-left:auto;background:#ffffff80}
+.bl.x{outline:4px solid #ffe14a;box-shadow:0 0 14px 4px #ffe14a}
+/* luzes que cantam */
+.eco{display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:16px}.eco:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,140px))}
+.eco button{aspect-ratio:1;border-radius:30px;border:6px solid #fff;background:linear-gradient(var(--a),var(--b));color:#fff;font-size:58px;line-height:1;box-shadow:0 0 0 4px var(--b);opacity:.72;transition:opacity .1s,transform .1s}
+.eco button.on{opacity:1;transform:scale(1.09);filter:brightness(1.25);box-shadow:0 0 0 4px var(--b),0 0 34px 14px var(--a)}.eco.vendo button{cursor:default}
+.palco>.leds i{border:2px solid #7f9fe0}
+/* caça ao tesouro */
+.coord>b{width:var(--t);height:var(--t);display:grid;place-items:center;color:#fff;font-size:calc(var(--t)*.42)}.coord button{width:var(--t);height:var(--t);border-radius:7px;background:#f4d99a;font-size:calc(var(--t)*.58);line-height:1;padding:0}.coord button:hover{background:#ffeec4}.coord .achou,.grade .achou{background:#b9f27c}.coord .dica{animation:brilha .8s infinite alternate}
+.bau{font-size:34px;min-height:46px}
+/* teclado */
+.escreve{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}.escreve .fg{font-size:74px;line-height:1}.escreve div{display:flex;gap:8px}
+.escreve b{min-width:58px;padding:0 6px;height:70px;display:grid;place-items:center;font-size:42px;border-radius:14px;background:#fff;border:4px dashed #7f9fe0;color:#8a97b8}.escreve b.a{border-color:var(--laranja);color:var(--tinta)}.escreve b.f{border:4px solid #57b800;background:#eefbd3;color:var(--tinta)}
+.tecl{background:#24304f;padding:12px;border-radius:18px;display:grid;gap:8px;width:min(100%,690px)}.tecl div{display:flex;gap:7px;justify-content:center}.tecl button{flex:0 1 58px;height:56px;border-radius:10px;background:#fff;font-weight:800;font-size:23px;padding:0;box-shadow:0 4px 0 #9fb0d6}.tecl button.ap,.tecl button:active{translate:0 3px;background:#ffe14a}.tecl .dica{animation:brilha .8s infinite alternate;background:#ffe14a}
+/* robô matemático */
+.placar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:18px}.placar span{background:#fff;border:3px solid var(--eixo);border-radius:20px;padding:5px 16px}.placar .cf{font-weight:600;font-size:15px;align-self:center}
+.mat .num1{font-weight:800;font-size:calc(var(--t)*.38);background:#fff3a6;color:var(--tinta)}.mat .grade .achou{background:#b9f27c}.mat .grade img{z-index:2;filter:drop-shadow(0 2px 3px #0006)}
+.desafio{background:#fff;border:4px solid #ffb300;border-radius:20px;padding:10px 20px;text-align:center;font-size:17px;font-weight:600;width:100%}.desafio b{display:block;font-size:40px;line-height:1.2;font-weight:800}
+.mat .prog button{min-width:44px;height:44px}.mat .prog button.x{outline:4px solid #1473f0}.sR{background:#1f9d3a}.sL{background:#e08a00}.sU{background:#1473f0}.sD{background:#d8322b}
+.fimmat{text-align:center;display:grid;gap:10px;justify-items:center;background:#fffffff0;padding:26px 44px;border-radius:26px}.fimmat .big{font-size:88px;line-height:1}.fimmat p{font-size:22px}.fimmat p b{font-size:32px}.fimmat .cf{font-size:16px}
+.cfgmat{border-block:3px solid #d3dcf0;margin:10px 0 24px;padding:18px 0}.cfgmat label{font-weight:600}.cfgmat input[type=number]{width:104px}.cfgmat input[type=checkbox]{min-height:0;width:22px;height:22px;vertical-align:middle}.cfgmat [hidden]{display:none}.cfgmat .dicam{font-size:14px;margin-top:6px}.cfgmat .aviso{font-weight:700}
+@media(max-width:860px){.escreve b{min-width:40px;height:52px;font-size:28px}.tecl{padding:7px;gap:5px}.tecl div{gap:4px}.tecl button{height:46px;font-size:18px}.faixamat{padding:8px 14px;gap:10px}.faixamat b{font-size:19px}.faixamat span:last-child{display:none}}

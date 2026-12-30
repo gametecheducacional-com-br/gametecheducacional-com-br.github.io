@@ -35,9 +35,14 @@
 .mat .num1{font-weight:800;font-size:calc(var(--t)*.38);background:#fff3a6;color:var(--tinta)}.mat .grade .achou{background:#b9f27c}.mat .grade img{z-index:2;filter:drop-shadow(0 2px 3px #0006)}
 .desafio{background:#fff;border:4px solid #ffb300;border-radius:20px;padding:10px 20px;text-align:center;font-size:17px;font-weight:600;width:100%}.desafio b{display:block;font-size:40px;line-height:1.2;font-weight:800}
 .mat .prog button{min-width:44px;height:44px}.mat .prog button.x{outline:4px solid #1473f0}.sR{background:#1f9d3a}.sL{background:#e08a00}.sU{background:#1473f0}.sD{background:#d8322b}
+.escmat{display:grid;gap:8px;justify-items:center;width:100%}.escmat>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}.escmat span{font-weight:800;font-size:16px}
+.escmat button{min-height:44px;padding:4px 16px;border-radius:22px;border:3px solid var(--placa);background:#fff;color:var(--tinta);font-weight:700;font-size:16px}.escmat button b{font-size:22px;line-height:1}
+.escmat button:hover{background:#e8f0ff}.escmat button[aria-pressed=true]{background:var(--placa);color:#fff;box-shadow:0 0 0 4px var(--lima)}.escmat .rei{border-color:#8a97b8}.escmat button:disabled{opacity:.55;cursor:default}
+.desafio .aval{display:block;font-size:18px;font-weight:800}.desafio.certinho{background:#e3f9d0;border-color:#57b800}.desafio.quase{background:#ffe6e3;border-color:#e5655b}.mat .grade .quase{background:#ffb9b2}
+.certinho{animation:certinho .5s 3}@keyframes certinho{50%{transform:scale(1.05);box-shadow:0 0 22px 6px #9be25e}}
 .fimmat{text-align:center;display:grid;gap:10px;justify-items:center;background:#fffffff0;padding:26px 44px;border-radius:26px}.fimmat .big{font-size:88px;line-height:1}.fimmat p{font-size:22px}.fimmat p b{font-size:32px}.fimmat .cf{font-size:16px}
 .cfgmat{border-block:3px solid #d3dcf0;margin:10px 0 24px;padding:18px 0}.cfgmat label{font-weight:600}.cfgmat input[type=number]{width:104px}.cfgmat input[type=checkbox]{min-height:0;width:22px;height:22px;vertical-align:middle}.cfgmat [hidden]{display:none}.cfgmat .dicam{font-size:14px;margin-top:6px}.cfgmat .aviso{font-weight:700}
-@media(max-width:860px){.escreve b{min-width:40px;height:52px;font-size:28px}.tecl{padding:7px;gap:5px}.tecl div{gap:4px}.tecl button{height:46px;font-size:18px}.faixamat{padding:8px 14px;gap:10px}.faixamat b{font-size:19px}.faixamat span:last-child{display:none}}
+@media(max-width:860px){.escmat button{padding:4px 11px;font-size:14px}.escreve b{min-width:40px;height:52px;font-size:28px}.tecl{padding:7px;gap:5px}.tecl div{gap:4px}.tecl button{height:46px;font-size:18px}.faixamat{padding:8px 14px;gap:10px}.faixamat b{font-size:19px}.faixamat span:last-child{display:none}}
 /* ===== tela parada =====
    O ventinho do robô passava do fim da página: a barra de rolagem aparecia e sumia sem parar e a tela tremia.
    O que passa do fim da página agora é cortado, e a página continua crescendo com o conteúdo. */

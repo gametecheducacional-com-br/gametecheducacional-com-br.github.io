@@ -38,3 +38,9 @@
 .fimmat{text-align:center;display:grid;gap:10px;justify-items:center;background:#fffffff0;padding:26px 44px;border-radius:26px}.fimmat .big{font-size:88px;line-height:1}.fimmat p{font-size:22px}.fimmat p b{font-size:32px}.fimmat .cf{font-size:16px}
 .cfgmat{border-block:3px solid #d3dcf0;margin:10px 0 24px;padding:18px 0}.cfgmat label{font-weight:600}.cfgmat input[type=number]{width:104px}.cfgmat input[type=checkbox]{min-height:0;width:22px;height:22px;vertical-align:middle}.cfgmat [hidden]{display:none}.cfgmat .dicam{font-size:14px;margin-top:6px}.cfgmat .aviso{font-weight:700}
 @media(max-width:860px){.escreve b{min-width:40px;height:52px;font-size:28px}.tecl{padding:7px;gap:5px}.tecl div{gap:4px}.tecl button{height:46px;font-size:18px}.faixamat{padding:8px 14px;gap:10px}.faixamat b{font-size:19px}.faixamat span:last-child{display:none}}
+/* ===== tela parada =====
+   O ventinho do robô passava do fim da página: a barra de rolagem aparecia e sumia sem parar e a tela tremia.
+   O que passa do fim da página agora é cortado, e a página continua crescendo com o conteúdo. */
+body{height:auto;overflow:clip}
+/* o botão não sobe mais com o mouse em cima (fugia do mouse na beirada): só acende */
+.op:hover{translate:none;box-shadow:0 6px 0 var(--eixo,#1473f0),0 0 0 5px #ffe14a}.op:active{translate:0 4px;box-shadow:0 2px 0 var(--eixo,#1473f0)}

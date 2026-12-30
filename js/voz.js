@@ -27,6 +27,8 @@ const Voz=(()=>{
   let lista=null;
   function gravados(t){if(!lista){lista={};const A=window.AUDIOS||{};for(const k in A)lista[limpa(k)]=A[k]}
     const u=limpa(t);if(lista[u])return[lista[u]];const f=frases(t);return f.every(x=>lista[x])?f.map(x=>lista[x]):null}
+  /* falta gravar alguma frase: as primeiras já gravadas saem na voz do robô e só o resto vai para o navegador */
+  function emParte(t){const f=frases(t);let k=0;while(k<f.length&&lista[f[k]])k++;return[f.slice(0,k).map(x=>lista[x]),f.slice(k).join(' ')]}
   function cala(){vez++;if(audio){audio.pause();audio=null}if(S)S.cancel();fecha();if(parar){const p=parar;parar=null;p(false)}}
   function fala(texto){cala();const eu=vez;Robo.legenda(texto);
     return new Promise(res=>{parar=res;let seg;
@@ -34,20 +36,20 @@ const Voz=(()=>{
       const fim=()=>{if(eu!=vez)return;clearTimeout(seg);fecha();parar=null;res(true)};
       if(!ligada()){limite(texto.length*60+900);return}
       const semVoz=()=>{if(eu!=vez)return;fecha();Robo.legenda(texto,true);limite(texto.length*60+900)};
-      const navegador=()=>{if(eu!=vez)return;const v=S&&melhor();if(!v)return semVoz();
-        const u=new SpeechSynthesisUtterance(texto);u.voice=v;u.lang=v.lang;u.pitch=1.3;u.rate=.96;let t0=0,avisos=0;
-        u.onstart=()=>{if(eu!=vez)return;t0=Date.now();peloTexto(texto)};
-        u.onboundary=e=>{if(eu!=vez||e.name&&e.name!='word')return;avisos++;const p=(texto.slice(e.charIndex).match(/^[^\s]+/)||[''])[0];palavra(p,dura(p))};
+      let resto=texto;const navegador=()=>{if(eu!=vez)return;const v=S&&melhor();if(!v)return semVoz();
+        const u=new SpeechSynthesisUtterance(resto);u.voice=v;u.lang=v.lang;u.pitch=1.3;u.rate=.96;let t0=0,avisos=0;
+        u.onstart=()=>{if(eu!=vez)return;t0=Date.now();peloTexto(resto)};
+        u.onboundary=e=>{if(eu!=vez||e.name&&e.name!='word')return;avisos++;const p=(resto.slice(e.charIndex).match(/^[^\s]+/)||[''])[0];palavra(p,dura(p))};
         u.onend=()=>{if(eu!=vez)return;t0?fim():semVoz()};u.onerror=semVoz;
         limite(texto.length*130+5000);S.speak(u);Voz.atual=u};
       /* espera o robô virar de frente para a turma ver a boca mexer */
-      Robo.pronto().then(()=>{if(eu!=vez)return;const fila=gravados(texto);
-        if(!fila)return navegador();
+      Robo.pronto().then(()=>{if(eu!=vez)return;let fila=gravados(texto);const falta=!fila;
+        if(falta){[fila,resto]=emParte(texto);if(!fila.length)return navegador()}
         limite(texto.length*130+5000);
-        const toca=k=>{if(eu!=vez)return;if(k==fila.length)return fim();const arq=fila[k],a=audio=new Audio('audio/'+arq);
+        const toca=k=>{if(eu!=vez)return;if(k==fila.length)return falta?navegador():fim();const arq=fila[k],a=audio=new Audio('audio/'+arq);
           a.onended=()=>{clearInterval(quadro);Robo.boca(0);if(eu==vez)relogios.push(setTimeout(()=>toca(k+1),k+1<fila.length?160:0))};
           a.onplaying=()=>{if(eu==vez){clearInterval(quadro);peloSom(a,(window.BOCAS||{})[arq]||'')}};
-          const falhou=()=>{if(eu!=vez||a!=audio)return;k?toca(k+1):navegador()};a.onerror=falhou;a.play().catch(falhou)};
+          const falhou=()=>{if(eu!=vez||a!=audio)return;k?toca(k+1):(resto=texto,navegador())};a.onerror=falhou;a.play().catch(falhou)};
         toca(0)});
     })}
   return{fala,cala,ligada,gravados,frases};
